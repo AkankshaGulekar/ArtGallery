@@ -362,3 +362,12 @@ a.tile p {
   padding: 6px 0;
   border-bottom: 1px solid #f0f0f0;
 }
+
+.auth-page fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  border: none;
+}

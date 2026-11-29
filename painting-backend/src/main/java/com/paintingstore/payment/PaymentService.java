@@ -53,8 +53,14 @@ public class PaymentService {
 
     @Transactional
     public OrderResponse confirm(String email, Long orderId, Map<String, String> data) {
+       
+        
         Order order = findOwnOrder(email, orderId);
+        if (order.getStatus() != OrderStatus.PENDING_PAYMENT) {
+            return OrderResponse.from(order);
+        }
         PaymentMethod method = methodFor(order);
+        
         String reference = method.confirm(order, data);
         return orderService.confirmPayment(email, orderId, method.type(), reference);
     }

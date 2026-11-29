@@ -37,6 +37,7 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.GET, "/api/paintings/**").permitAll()
                     .requestMatchers("/api/auth/**").permitAll()
                     .requestMatchers("/error").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/config").permitAll()
                     .requestMatchers("/api/paintings/**").hasRole("ADMIN")
                     .anyRequest().authenticated())
             .addFilterBefore(jwtAuthenticationFilter,
