@@ -14,9 +14,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.paintingstore.dto.PaintingRequest;
 import com.paintingstore.entity.Painting;
 import com.paintingstore.service.PaintingService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -40,13 +42,13 @@ public class PaintingController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Painting create(@RequestBody Painting painting) {
-        return paintingService.create(painting);
+    public Painting create(@Valid @RequestBody PaintingRequest request) {
+        return paintingService.create(request);
     }
 
     @PutMapping("/{id}")
-    public Painting update(@PathVariable Long id, @RequestBody Painting painting) {
-        return paintingService.update(id, painting);
+    public Painting update(@PathVariable Long id, @Valid @RequestBody PaintingRequest request) {
+        return paintingService.update(id, request);
     }
 
     @DeleteMapping("/{id}")

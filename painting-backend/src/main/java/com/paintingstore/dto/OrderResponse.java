@@ -11,6 +11,8 @@ import com.paintingstore.payment.PaymentType;
 
 public record OrderResponse(
         Long id,
+        String customerName,
+        String customerEmail,
         BigDecimal total,
         OrderStatus status,
         String addressLine,
@@ -38,6 +40,8 @@ public record OrderResponse(
     public static OrderResponse from(Order order) {
         return new OrderResponse(
                 order.getId(),
+                order.getUser().getName(),
+                order.getUser().getEmail(),
                 order.getTotal(),
                 order.getStatus(),
                 order.getAddressLine(),

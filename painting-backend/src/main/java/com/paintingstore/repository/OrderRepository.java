@@ -10,4 +10,6 @@ import com.paintingstore.entity.OrderStatus;
 public interface OrderRepository extends JpaRepository<Order, Long> {
 
     List<Order> findByUserIdAndStatusNotOrderByCreatedAtDesc(Long userId, OrderStatus status);
+
+    List<Order> findByStatusNotOrderByCreatedAtDesc(OrderStatus status);
 }

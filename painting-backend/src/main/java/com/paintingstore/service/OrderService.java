@@ -120,4 +120,29 @@ public class OrderService {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.UNAUTHORIZED, "User not found"));
     }
+    
+    @Transactional(readOnly = true)
+    public List<OrderResponse> getAllOrders() {
+        return orderRepository.findByStatusNotOrderByCreatedAtDesc(OrderStatus.PENDING_PAYMENT)
+                .stream()
+                .map(OrderResponse::from)
+                .toList();
+    }
+
+    @Transactional
+    public OrderResponse updateStatus(Long orderId, OrderStatus next) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Order not found"));
+
+        boolean allowed =
+                (order.getStatus() == OrderStatus.PLACED && next == OrderStatus.SHIPPED)
+                || (order.getStatus() == OrderStatus.SHIPPED && next == OrderStatus.DELIVERED);
+        if (!allowed) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Cannot change status from " + order.getStatus() + " to " + next);
+        }
+        order.setStatus(next);
+        return OrderResponse.from(order);
+    }
 }
