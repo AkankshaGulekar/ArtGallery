@@ -32,6 +32,10 @@ export default function HomePage() {
           <h2>Prints</h2>
           <p>Prints of the artist's work</p>
         </Link>
+          <Link to="/custom-orders" className="tile">
+          <h2>Custom orders</h2>
+          <p>Commission a painting made for you</p>
+        </Link>
       </section>
 
       <section>

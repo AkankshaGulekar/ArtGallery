@@ -371,3 +371,29 @@ a.tile p {
   margin: 0;
   border: none;
 }
+
+
+.info-page {
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e5e5;
+  color: #555;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: #222;
+}
