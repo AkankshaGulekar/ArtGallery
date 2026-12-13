@@ -1,15 +1,13 @@
 import { Link } from 'react-router-dom'
+import { imageSrc } from '../api'
 
 export default function PaintingCard({ painting }) {
   const { id, title, price, category, imageUrl, available } = painting
+  const src = imageSrc(imageUrl)
 
   return (
     <Link to={`/paintings/${id}`} className="painting-card">
-      {imageUrl ? (
-        <img src={imageUrl} alt={title} />
-      ) : (
-        <div className="no-image">No image</div>
-      )}
+      {src ? <img src={src} alt={title} /> : <div className="no-image">No image</div>}
       <h3>{title}</h3>
       <p>{category}</p>
       <p>

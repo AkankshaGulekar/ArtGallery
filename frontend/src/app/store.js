@@ -3,6 +3,7 @@ import paintingsReducer from '../features/paintings/paintingsSlice'
 import authReducer from '../features/auth/authSlice'
 import cartReducer from '../features/cart/cartSlice'
 import ordersReducer from '../features/orders/ordersSlice'
+import adminReducer from '../features/admin/adminSlice'
 
 export const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ export const store = configureStore({
     auth: authReducer,
     cart: cartReducer,
     orders: ordersReducer,
+        admin: adminReducer,
   },
 })
 

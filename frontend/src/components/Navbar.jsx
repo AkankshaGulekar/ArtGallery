@@ -31,6 +31,7 @@ export default function Navbar() {
       <div className="nav-links">
         {user ? (
           <>
+                      {user.role === 'ADMIN' && <Link to="/admin">Admin</Link>}
           <Link to="/cart" className="cart-link" title="Cart">
               <img src={cartIcon} alt="Cart" className="cart-icon" />
               <span>({count})</span>

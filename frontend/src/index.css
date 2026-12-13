@@ -397,3 +397,78 @@ a.tile p {
 .footer-links a {
   color: #222;
 }
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  padding: 8px 16px;
+  border: 1px solid #222;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  background: #222;
+  color: #fff;
+}
+
+.admin-table {
+  width: 100%;
+  margin-bottom: 32px;
+  border-collapse: collapse;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 8px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-table img {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.admin-table button {
+  margin-right: 8px;
+  padding: 4px 10px;
+  border: 1px solid #222;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.admin-form input[type='text'],
+.admin-form input[type='number'],
+.admin-form select,
+.admin-form textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.admin-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { fetchPaintingById } from '../features/paintings/paintingsSlice'
 import { addToCart, fetchCart, updateQuantity } from '../features/cart/cartSlice'
+import { imageSrc } from '../api'
 
 export default function PaintingDetailsPage() {
   const { id } = useParams()
@@ -48,7 +49,7 @@ export default function PaintingDetailsPage() {
       {selected && (
         <div className="painting-details">
           {selected.imageUrl ? (
-            <img src={selected.imageUrl} alt={selected.title} />
+                        <img src={imageSrc(selected.imageUrl)} alt={selected.title} />
           ) : (
             <div className="no-image">No image</div>
           )}

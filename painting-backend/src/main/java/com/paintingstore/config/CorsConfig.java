@@ -12,15 +12,18 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class CorsConfig implements WebMvcConfigurer {
 
     private final String uploadDir;
+    private final String corsOrigin;
 
-    public CorsConfig(@Value("${app.upload-dir}") String uploadDir) {
+    public CorsConfig(@Value("${app.upload-dir}") String uploadDir,
+                      @Value("${app.cors-origin:http://localhost:5173}") String corsOrigin) {
         this.uploadDir = uploadDir;
+        this.corsOrigin = corsOrigin;
     }
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
-                .allowedOrigins("http://localhost:5173")
+                .allowedOrigins(corsOrigin)
                 .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE");
     }
 

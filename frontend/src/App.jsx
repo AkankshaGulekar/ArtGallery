@@ -11,7 +11,8 @@ import MyOrdersPage from './pages/MyOrdersPage'
 import PaintingDetailsPage from './pages/PaintingDetailsPage'
 import RegisterPage from './pages/RegisterPage'
 import ShopPage from './pages/ShopPage'
-//import AdminPage from './pages/admin/AdminPage'
+import AdminPage from './pages/admin/AdminPage'
+
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/policy" element={<InfoPage slug="policy" />} />
         <Route path="/terms" element={<InfoPage slug="terms" />} />
         <Route path="*" element={<p>Page not found.</p>} />
+                <Route path="/admin" element={<AdminPage />} />
       </Routes>
       <Footer />
     </>
